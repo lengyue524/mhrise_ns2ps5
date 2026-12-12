@@ -10,8 +10,11 @@
      用你原有的 PS5 工具按卷导入即可。
 
 用法示例:
-  python ns2ps5.py --ns-dir "J:\\PS5存档\\MHRise\\CoolMoon"
+  python ns2ps5.py --ns-dir "J:\\PS5存档\\MHRise\\CoolMoon" --template "J:\\...\\PPSA08035_saves_dec\\PPSA08035"
   python ns2ps5.py "J:\\...\\怪物猎人曙光 毕业存档\\MHR SB" --template "J:\\...\\PPSA08035_saves_dec\\PPSA08035" --out "J:\\out_sb"
+
+注意: --template 必填, 指你自己用 PS5 工具导出的 PS5 解密存档目录 (模板, 含 sdimg_SAVESERVICE-* 各卷)。
+工具不会自动查找模板, 也不内置任何模板文件; 转换以你的模板为骨架合并生成。
 """
 from __future__ import annotations
 
@@ -640,20 +643,9 @@ def find_ns_hunter(ns_dir: Path, ns_slot: int | None, ns_hunter: str | None) -> 
     return cands[0]
 
 
-DEFAULT_TEMPLATE_CANDIDATES = [
-    Path(r"J:\PS5存档\MHRise\PPSA08035_saves_dec\PPSA08035"),
-    Path("PPSA08035_saves_dec") / "PPSA08035",
-    Path("PPSA08035"),
-]
-
-
-def resolve_template(arg: str | None) -> Path:
-    if arg:
-        return normalize_template(Path(arg))
-    for c in DEFAULT_TEMPLATE_CANDIDATES:
-        if c.is_dir():
-            return normalize_template(c)
-    raise SystemExit("错误: 找不到 PS5 解密模板目录, 请用 --template 指定 (含 sdimg_SAVESERVICE-* 卷的 PPSA08035 解密目录)")
+def resolve_template(arg: str) -> Path:
+    # 模板不自动查找: 必须是用户自己用 PS5 工具导出的 PS5 解密存档目录, 经 --template 显式指定。
+    return normalize_template(Path(arg))
 
 
 # ---------------- 主转换 ----------------
@@ -738,7 +730,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="MHRise NS 存档 -> PS5 存档转换")
     ap.add_argument("ns_dir_pos", nargs="?", help="NS 存档导出目录 (含 data00-1.bin 与 data00<n>Slot.bin)")
     ap.add_argument("--ns-dir", dest="ns_dir", default=None, help="NS 存档导出目录 (与位置参数二选一)")
-    ap.add_argument("--template", default=None, help="PS5 解密模板目录 (PPSA08035 解密树); 缺省自动查找")
+    ap.add_argument("--template", required=True, help="必填: 你自己用 PS5 工具导出的 PS5 解密存档目录 (模板, PPSA08035 解密树, 含 sdimg_SAVESERVICE-* 卷); 工具不自动查找, 也不内置模板")
     ap.add_argument("--out", default=None, help="输出目录; 缺省为 NS 目录同级 <目录名>_ps5")
     ap.add_argument("--ns-slot", type=int, default=None, help="NS 猎人槽位 1/2/3 (缺省自动探测)")
     ap.add_argument("--ns-hunter", default=None, help="直接指定 NS 猎人档文件路径 (优先于 --ns-slot)")

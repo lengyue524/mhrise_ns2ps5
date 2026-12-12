@@ -25,9 +25,12 @@ with the correct hunter, quest progress, and equipment.
 ## Requirements
 
 - Windows with Python 3.10 or newer (`python` on PATH).
-- A decrypted PS5 save template tree (the `PPSA08035` directory containing
-  the `sdimg_SAVESERVICE-*` volumes), used as the merge template. Your own
-  PS5-tool export of a decrypted save works.
+- **Your own decrypted PS5 save export**, used as the template (the
+  `PPSA08035` directory containing the `sdimg_SAVESERVICE-*` volumes).
+  Export/decrypt one of your own PS5 saves with your PS5 save tool and pass
+  that directory via `--template`. The tool does not search for a template
+  automatically and does not bundle one — there is no template to download,
+  because the template is your own PS5 save structure.
 
 ## Usage
 
@@ -37,18 +40,22 @@ directory (the folder containing `data00-1.bin` and `data00<n>Slot.bin`).
 Or from the command line:
 
 ```bat
-python ns2ps5.py --ns-dir "D:\Saves\CoolMoon"
+python ns2ps5.py --ns-dir "D:\Saves\CoolMoon" --template "D:\PS5\PPSA08035_saves_dec\PPSA08035"
 python ns2ps5.py "D:\Saves\怪物猎人曙光 毕业存档\MHR SB" ^
     --template "D:\PS5\PPSA08035_saves_dec\PPSA08035" ^
     --out "D:\out_sb" --ns-slot 2
 ```
+
+`--template` is required: point it at the decrypted PS5 save directory you
+exported yourself. Omitting it is an error — the converter never guesses a
+template location and never ships one.
 
 ### Options
 
 | Option | Description |
 | --- | --- |
 | `ns_dir` / `--ns-dir` | Switch save export directory (required) |
-| `--template` | Decrypted PS5 template directory (auto-detected if omitted) |
+| `--template` | **Required.** Your own decrypted PS5 save export directory (the merge template). Never auto-detected; no template is bundled |
 | `--out` | Output directory (default: `<ns-dir name>_ps5` next to the source) |
 | `--ns-slot 1\|2\|3` | Source hunter slot (auto-detected if omitted) |
 | `--target-slot 1` | PS5 target hunter slot (default `1`) |

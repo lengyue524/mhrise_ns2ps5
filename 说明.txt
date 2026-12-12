@@ -3,18 +3,19 @@ MHRise NS 存档 -> PS5 存档转换工具
 
 需要什么
 - Windows + Python 3.10 或更高版本 (纯标准库, 不需要 pip 安装任何包)。
-- 一份 PS5 解密模板目录 (PPSA08035 解密树, 含 sdimg_SAVESERVICE-* 各卷), 工具会以它为模板生成输出。
-  缺省自动查找 J:\PS5存档\MHRise\PPSA08035_saves_dec\PPSA08035, 也可用 --template 指定。
+- 你自己用 PS5 工具导出的 PS5 解密存档目录 (模板, PPSA08035 解密树, 含 sdimg_SAVESERVICE-* 各卷),
+  通过 --template 必填参数指定。工具不会自动查找模板, 也不内置模板文件:
+  模板就是你自己导出的那份 PS5 存档, 转换是在它的结构上合并 NS 数据生成的。
 
 怎么用
 方式一 (双击): 双击 run_convert.bat, 输入或粘贴 NS 存档导出目录路径后回车。
 方式二 (命令行):
-  python ns2ps5.py --ns-dir "J:\PS5存档\MHRise\CoolMoon"
+  python ns2ps5.py --ns-dir "J:\PS5存档\MHRise\CoolMoon" --template "J:\...\PPSA08035_saves_dec\PPSA08035"
   python ns2ps5.py "J:\PS5存档\MHRise\怪物猎人曙光 毕业存档\MHR SB" --template "J:\...\PPSA08035_saves_dec\PPSA08035" --out "J:\out_sb"
 
 参数
   --ns-dir / 位置参数   NS 存档导出目录 (含 data00-1.bin 和 data00<n>Slot.bin), 必填
-  --template            PS5 解密模板目录 (缺省自动查找)
+  --template            必填: 你自己导出的 PS5 解密存档目录 (模板); 不自动查找, 工具不内置模板
   --out                 输出目录 (缺省: NS 目录同级的 "<目录名>_ps5")
   --ns-slot 1|2|3       NS 猎人槽位 (缺省自动探测 data00<n>Slot.bin)
   --target-slot 1       PS5 目标猎人槽 (缺省 1; 模板里有对应卷时可用 2/3)
