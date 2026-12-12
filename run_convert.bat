@@ -1,0 +1,14 @@
+@echo off
+chcp 65001 >nul
+setlocal
+echo === MHRise NS -^> PS5 存档转换 ===
+set "NSDIR=%~1"
+if "%NSDIR%"=="" (
+  set /p NSDIR=请输入NS存档导出目录路径后回车 (直接回车默认 J:\PS5存档\MHRise\CoolMoon):
+)
+if "%NSDIR%"=="" set "NSDIR=J:\PS5存档\MHRise\CoolMoon"
+echo 转换目录: %NSDIR%
+python "%~dp0ns2ps5.py" "%NSDIR%" %*
+echo.
+pause
+endlocal
